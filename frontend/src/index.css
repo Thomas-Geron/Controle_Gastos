@@ -1,0 +1,246 @@
+/*
+ * Estilos globais da aplicação.
+ *
+ * Decisões:
+ * - CSS puro, sem frameworks: menos dependências e código transparente
+ *   para avaliação.
+ * - Variáveis CSS (custom properties) centralizam a paleta: mudar uma
+ *   cor aqui reflete na aplicação inteira.
+ * - Verde/vermelho reservados exclusivamente para receita/despesa —
+ *   a cor carrega significado, não decoração.
+ */
+
+:root {
+  --cor-fundo: #f5f6f8;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1f2733;
+  --cor-texto-suave: #5c6675;
+  --cor-borda: #dde1e7;
+  --cor-primaria: #2f5d8a;       /* Azul: ações e aba ativa */
+  --cor-primaria-escura: #24486b;
+  --cor-receita: #1e7a46;        /* Verde: receitas e saldos positivos */
+  --cor-despesa: #b3362e;        /* Vermelho: despesas e saldos negativos */
+  --cor-erro-fundo: #fbeaea;
+  --cor-aviso-fundo: #fdf6e3;
+  --raio: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+/* ---------- Cabeçalho e navegação por abas ---------- */
+
+header h1 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  border-bottom: 2px solid var(--cor-borda);
+  margin-bottom: 24px;
+}
+
+.aba {
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  font-size: 1rem;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px; /* Sobrepõe a borda do nav para a aba ativa "encaixar" */
+}
+
+.aba:hover {
+  color: var(--cor-texto);
+}
+
+.aba.ativa {
+  color: var(--cor-primaria);
+  border-bottom-color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+/* ---------- Formulários ---------- */
+
+.formulario {
+  display: flex;
+  flex-wrap: wrap;   /* Quebra linha em telas estreitas (responsivo) */
+  gap: 12px;
+  align-items: flex-end;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  flex: 1;
+  min-width: 140px;
+}
+
+.formulario input,
+.formulario select {
+  padding: 8px 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  font-size: 0.95rem;
+  color: var(--cor-texto);
+  background: var(--cor-superficie);
+}
+
+.formulario input:focus,
+.formulario select:focus {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 1px;
+}
+
+/* ---------- Botões ---------- */
+
+button {
+  font-family: inherit;
+}
+
+.formulario button,
+.perigo {
+  padding: 9px 16px;
+  border: none;
+  border-radius: var(--raio);
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: #fff;
+}
+
+.formulario button {
+  background: var(--cor-primaria);
+}
+
+.formulario button:hover {
+  background: var(--cor-primaria-escura);
+}
+
+.perigo {
+  background: none;
+  color: var(--cor-despesa);
+  border: 1px solid var(--cor-despesa);
+  padding: 5px 12px;
+  font-size: 0.85rem;
+}
+
+.perigo:hover {
+  background: var(--cor-despesa);
+  color: #fff;
+}
+
+/* ---------- Tabelas ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cor-texto-suave);
+  background: var(--cor-fundo);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Linha do total geral, em destaque */
+tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--cor-texto);
+  border-bottom: none;
+  background: var(--cor-fundo);
+}
+
+/* Colunas numéricas alinhadas à direita (padrão para valores monetários) */
+.numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums; /* Dígitos de largura igual: colunas alinham */
+}
+
+/* ---------- Cores semânticas e mensagens ---------- */
+
+.receita {
+  color: var(--cor-receita);
+  font-weight: 600;
+}
+
+.despesa {
+  color: var(--cor-despesa);
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  font-size: 0.72rem;
+  border-radius: 999px;
+  background: var(--cor-aviso-fundo);
+  border: 1px solid #e4d9b0;
+  color: #7a6520;
+}
+
+.erro {
+  background: var(--cor-erro-fundo);
+  border: 1px solid var(--cor-despesa);
+  color: var(--cor-despesa);
+  border-radius: var(--raio);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.aviso {
+  background: var(--cor-aviso-fundo);
+  border: 1px solid #e4d9b0;
+  border-radius: var(--raio);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  color: #7a6520;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+}
