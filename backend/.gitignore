@@ -1,0 +1,12 @@
+# Artefatos de build do .NET
+bin/
+obj/
+
+# Banco de dados local (cada avaliador gera o seu ao rodar)
+*.db
+*.db-shm
+*.db-wal
+
+# Arquivos de IDE
+.vs/
+.vscode/

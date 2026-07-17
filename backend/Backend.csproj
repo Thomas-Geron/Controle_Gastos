@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Este arquivo é o equivalente ao requirements.txt + pyproject.toml do Python.
+    Ele define a versão do .NET usada e as bibliotecas (pacotes NuGet) do projeto.
+    O comando `dotnet restore` (ou `dotnet run`, que restaura automaticamente)
+    baixa essas dependências.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Nullable habilita avisos do compilador para referências nulas,
+         ajudando a evitar NullReferenceException (boa prática moderna em C#) -->
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Entity Framework Core: ORM oficial do .NET (papel similar ao SQLAlchemy) -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.8" />
+    <!-- Ferramentas de design do EF (necessário para migrations, caso queira usar) -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.8">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <!-- Swagger: gera documentação interativa da API (igual ao /docs do FastAPI) -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+</Project>
