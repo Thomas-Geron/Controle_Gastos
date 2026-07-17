@@ -1,0 +1,9 @@
+# Dependências (reinstaláveis via npm install)
+node_modules/
+
+# Build de produção
+dist/
+
+# Logs e arquivos locais
+*.log
+.env
