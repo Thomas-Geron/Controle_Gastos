@@ -3,12 +3,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Data;
 
-/// <summary>
-/// O DbContext é a peça central do Entity Framework Core:
-/// representa a "sessão" com o banco de dados e expõe as tabelas
-/// como coleções tipadas (DbSet). Papel equivalente ao engine + session
-/// do SQLAlchemy, tudo em um só lugar.
-/// </summary>
 public class AppDbContext : DbContext
 {
     // O construtor recebe as opções (string de conexão etc.) via
@@ -33,9 +27,8 @@ public class AppDbContext : DbContext
             .WithMany(p => p.Transacoes)    // ...e cada pessoa tem VÁRIAS transações (1:N)
             .HasForeignKey(t => t.PessoaId) // FK explícita
             .IsRequired()                   // FK obrigatória: transação órfã não existe
-            .OnDelete(DeleteBehavior.Cascade); // DELETE em cascata (requisito do desafio):
-                                               // o próprio banco apaga as transações
-                                               // quando a pessoa é removida.
+            .OnDelete(DeleteBehavior.Cascade); // DELETE em cascata:
+                                               // o próprio banco apaga as transações quando a pessoa é removida.
 
         // Define precisão do valor monetário: até 18 dígitos, 2 casas decimais.
         modelBuilder.Entity<Transacao>()

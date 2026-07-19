@@ -8,13 +8,6 @@ namespace Backend.Controllers;
 
 /// <summary>
 /// Controller responsável pelo cadastro de pessoas.
-/// Um controller no ASP.NET agrupa endpoints relacionados
-/// (equivalente a um APIRouter do FastAPI).
-///
-/// [ApiController] ativa comportamentos automáticos, como validar os DTOs
-/// e retornar 400 quando a validação falha.
-/// [Route("api/[controller]")] define a rota base: "PessoasController"
-/// vira "api/pessoas".
 /// </summary>
 [ApiController]
 [Route("api/[controller]")]
@@ -25,8 +18,6 @@ public class PessoasController : ControllerBase
     /// <summary>
     /// O AppDbContext chega aqui por INJEÇÃO DE DEPENDÊNCIA:
     /// o ASP.NET cria e entrega uma instância automaticamente a cada requisição
-    /// (registrado no Program.cs com AddDbContext). Equivale ao Depends(get_db)
-    /// do FastAPI.
     /// </summary>
     public PessoasController(AppDbContext context)
     {
@@ -89,7 +80,6 @@ public class PessoasController : ControllerBase
         var resposta = new PessoaResponseDto { Id = pessoa.Id, Nome = pessoa.Nome, Idade = pessoa.Idade };
 
         // HTTP 201 Created + header "Location" apontando para GET /api/pessoas/{id}
-        // (boa prática REST para criação de recursos)
         return CreatedAtAction(nameof(BuscarPorId), new { id = pessoa.Id }, resposta);
     }
 

@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Backend.Controllers;
 
 /// <summary>
-/// Controller da consulta de totais (requisito do desafio):
+/// Controller da consulta de totais
 /// lista todas as pessoas com total de receitas, despesas e saldo,
 /// e ao final o total geral consolidado.
 /// </summary>
@@ -28,13 +28,12 @@ public class TotaisController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<TotaisResponseDto>> Consultar()
     {
-        // Para cada pessoa, somamos as transações filtradas por tipo.
+        // Para cada pessoa, soma as transações filtradas por tipo.
         // O EF Core traduz este LINQ para SQL com agregação (SUM + GROUP),
-        // ou seja, o cálculo acontece no banco — não carregamos todas as
+        // ou seja, o cálculo acontece no banco, não carrega todas as
         // transações para a memória.
-        //
         // Observação: pessoas SEM transações também aparecem na lista
-        // (com totais zerados), pois partimos da tabela Pessoas.
+        // (com totais zerados), pois parte da tabela Pessoas.
         var totaisPorPessoa = await _context.Pessoas
             .Select(p => new TotalPessoaDto
             {

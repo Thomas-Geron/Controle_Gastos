@@ -9,7 +9,6 @@ public class Pessoa
 {
     /// <summary>
     /// Identificador único da pessoa.
-    /// Por convenção do EF Core, uma propriedade chamada "Id" do tipo int
     /// vira automaticamente chave primária com auto-incremento
     /// (o banco gera o valor sozinho a cada INSERT — requisito do desafio).
     /// </summary>

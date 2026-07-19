@@ -61,7 +61,7 @@ public class TotalPessoaDto
 
 /// <summary>
 /// Resposta completa da consulta de totais:
-/// a lista por pessoa + o total geral consolidado (requisito do desafio).
+/// a lista por pessoa + o total geral consolidado.
 /// </summary>
 public class TotaisResponseDto
 {

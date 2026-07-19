@@ -3,8 +3,8 @@ using Backend.Data;
 using Microsoft.EntityFrameworkCore;
 
 /*
- * Program.cs é o ponto de entrada da aplicação — equivalente ao main.py
- * de um projeto FastAPI. Aqui configuramos os SERVIÇOS (injeção de
+ * Program.cs é o ponto de entrada da aplicação.
+ * Aqui configuramos os SERVIÇOS (injeção de
  * dependência) e o PIPELINE de requisições (middlewares).
  */
 
@@ -30,7 +30,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // CORS: o front (Vite) roda em http://localhost:5173, uma "origem"
 // diferente da API. Sem esta liberação, o navegador bloquearia as
-// requisições do React (mesmo conceito do CORSMiddleware do FastAPI).
+// requisições do React.
 const string CorsPolicy = "Frontend";
 builder.Services.AddCors(options =>
 {

@@ -8,7 +8,7 @@ namespace Backend.Controllers;
 
 /// <summary>
 /// Controller responsável pelo cadastro de transações.
-/// Conforme o desafio: apenas criação e listagem (sem edição/deleção).
+/// Apenas criação e listagem
 /// Concentra as duas regras de negócio mais importantes:
 ///   1. A pessoa informada deve existir;
 ///   2. Menores de 18 anos só podem cadastrar DESPESAS.
@@ -33,7 +33,6 @@ public class TransacoesController : ControllerBase
     {
         var transacoes = await _context.Transacoes
             // Include = eager loading (JOIN) da pessoa relacionada,
-            // como o joinedload do SQLAlchemy.
             .Include(t => t.Pessoa)
             .Select(t => new TransacaoResponseDto
             {
@@ -78,7 +77,7 @@ public class TransacoesController : ControllerBase
     /// POST /api/transacoes — Cria uma nova transação.
     /// As validações de formato (valor > 0, descrição obrigatória)
     /// já foram aplicadas automaticamente pelo DTO. Aqui ficam as
-    /// validações que dependem do BANCO (regras de negócio).
+    /// validações que dependem do BANCO.
     /// </summary>
     [HttpPost]
     public async Task<ActionResult<TransacaoResponseDto>> Criar(TransacaoCreateDto dto)
