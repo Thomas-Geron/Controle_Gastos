@@ -2,18 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Backend.DTOs;
 
-/*
- * DTO = Data Transfer Object.
- *
- * Por que não usar a entidade Pessoa diretamente nos endpoints?
- * 1. Segurança/controle: o cliente não deve enviar o Id (é gerado pelo banco)
- *    nem a lista de transações ao criar uma pessoa.
- * 2. Evita referência circular na serialização (Pessoa -> Transacoes -> Pessoa -> ...).
- * 3. Permite validar a entrada com DataAnnotations sem "sujar" a entidade.
- *
- * É o mesmo papel dos schemas do Pydantic no FastAPI: modelos de entrada/saída
- * separados dos modelos de banco.
- */
 
 /// <summary>
 /// Dados necessários para CRIAR uma pessoa.
@@ -27,7 +15,7 @@ public class PessoaCreateDto
     [MaxLength(100, ErrorMessage = "O nome deve ter no máximo 100 caracteres.")]
     public string Nome { get; set; } = string.Empty;
 
-    [Range(0, 130, ErrorMessage = "A idade deve estar entre 0 e 130 anos.")]
+    [Range(0, 150, ErrorMessage = "A idade deve estar entre 0 e 150 anos.")]
     public int Idade { get; set; }
 }
 
